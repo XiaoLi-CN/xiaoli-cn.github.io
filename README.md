@@ -1,77 +1,28 @@
-# LI Xiao 个人学术主页
+# Xiao Li 的学术主页
 
-这是一个基于 Academic Pages 主题的个人学术网站。网站使用 Jekyll 构建，托管在 GitHub Pages 上。
+该项目使用 Zensical 的 `classic` 外观。`docs/` 下的 Markdown 是站点内容，`zensical.toml` 控制导航、网址和主题。修改 `docs/files/CVenglish.pdf` 可替换英文 CV。
 
-## 网站信息
+## 在本地预览
 
-- 网站名称：LI Xiao Webpage
-- 网站地址：https://xiaoli-cn.github.io
-- 主题：Academic Pages (基于 Minimal Mistakes Jekyll 主题)
-- 版本：0.8.1.1
+在本项目目录下，使用 Python 3.11 或更高版本运行以下命令。
 
-## 功能特点
-
-- 响应式设计，支持移动端访问
-- 支持学术内容展示（论文、讲座、教学等）
-- 支持 Markdown 写作
-- 支持评论系统（可选）
-- 支持多种社交媒体链接
-- 支持 RSS 订阅
-
-## 本地开发
-
-### 环境要求
-
-- Ruby 和 Bundler
-- Node.js
-- Jekyll
-
-### macOS 安装步骤
-
-```bash
-# 安装依赖
-brew install ruby
-brew install node
-gem install bundler
-
-# 安装项目依赖
-bundle install
-npm install
-
-# 本地运行
-jekyll serve -l -H localhost
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+zensical serve
 ```
 
-网站将在 `http://localhost:4000` 运行。
+用浏览器打开 `http://localhost:8000/`。要生成可部署的静态文件，运行 `zensical build --clean`，产物位于 `site/`。
 
-## Docker 部署
+## 发布到 GitHub Pages
 
-如果您不想安装本地依赖，可以使用 Docker 运行网站：
+已为 `https://xiaoli-cn.github.io/` 配置站点地址。采用其他仓库或域名时，在 `zensical.toml` 修改 `site_url`。
 
-```bash
-docker compose up
-```
+1. 将项目源文件放入目标仓库根目录。若替换现有主页，先在单独分支审阅新版内容。
+2. 在仓库的 **Settings → Pages → Build and deployment** 中将 **Source** 设为 **GitHub Actions**。
+3. 将站点源文件合并到 `main`。仓库中的发布工作流会构建并发布网站。也可以在 **Actions → Publish homepage → Run workflow** 手动运行。
 
-同样可以通过 `http://localhost:4000` 访问网站。
+## 初始内容
 
-## 目录结构
-
-- `_config.yml`: 网站配置文件
-- `_pages/`: 网站页面
-- `_posts/`: 博客文章
-- `_publications/`: 发表的论文
-- `_talks/`: 学术报告
-- `_teaching/`: 教学材料
-- `assets/`: 网站资源文件
-- `files/`: 可下载文件
-- `images/`: 图片资源
-
-## 许可证
-
-本项目基于 MIT 许可证开源。
-
-## 致谢
-
-- 基于 [Academic Pages](https://github.com/academicpages/academicpages.github.io) 主题开发
-- 原主题由 [Stuart Geiger](https://github.com/staeiou) 开发
-- 基于 [Minimal Mistakes Jekyll Theme](https://mmistakes.github.io/minimal-mistakes/) 修改
+简介、教学和英文 CV 来自现有的公开学术主页。预印本链接指向 arXiv:2611.32875。首页图片是从初值 \((0,0)\) 迭代实 Hénon 映射 \((x,y)\mapsto(1-1.4x^2+y,0.3x)\) 所得的轨道点图，舍弃最初 1,000 个迭代点。

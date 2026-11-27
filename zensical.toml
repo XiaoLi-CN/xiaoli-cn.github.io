@@ -1,0 +1,33 @@
+[project]
+site_name = "Xiao Li"
+site_author = "Xiao Li"
+site_description = "Xiao Li · Algebraic dynamics and intersection theory at École Polytechnique"
+site_url = "https://xiaoli-cn.github.io/"
+extra_css = ["stylesheets/site.css"]
+nav = [
+  { "Home" = "index.md" },
+  { "Research" = "research.md" },
+  { "Publications" = "publications.md" },
+  { "Teaching" = "teaching.md" },
+  { "CV" = "cv.md" },
+]
+
+[project.theme]
+variant = "classic"
+language = "en"
+font = false
+features = ["toc.follow", "search.highlight"]
+
+[project.theme.icon]
+logo = "lucide/orbit"
+
+[project.theme.palette]
+scheme = "default"
+primary = "custom"
+accent = "custom"
+
+[project.plugins.search]
+
+[project.markdown_extensions]
+attr_list = {}
+md_in_html = {}
